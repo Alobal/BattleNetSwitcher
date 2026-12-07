@@ -9,7 +9,7 @@ using BattleNetSwitcher.Core;
 namespace BattleNetSwitcher.Forms
 {
     /// <summary>
-    /// 设置页：战网路径 + 快照配置 + 禁用拔线。
+    /// 设置页：战网路径 + 快照配置。
     /// </summary>
     [SupportedOSPlatform("windows")]
     internal sealed class SettingsPanel : UserControl
@@ -17,14 +17,10 @@ namespace BattleNetSwitcher.Forms
         private TextBox _txtExe = null!;
         private TextBox _txtConfig = null!;
         private TextBox _txtSnapshotRoot = null!;
-        private CheckBox _chkDisablePullout = null!;
         private CheckBox _chkUseSnapshot = null!;
         private CheckBox _chkCloseBeforeSave = null!;
         private Button _btnSave = null!;
         private Label _lblStatus = null!;
-
-        /// <summary>保存后触发，参数：是否建议重启。</summary>
-        public event EventHandler<bool>? Saved;
 
         public SettingsPanel()
         {
@@ -263,22 +259,6 @@ namespace BattleNetSwitcher.Forms
                 Margin = new Padding(0, 0, 0, 16)
             };
 
-            // ---- 禁用拔线 ----
-            _chkDisablePullout = new CheckBox
-            {
-                Text = "禁用“一键拔线”功能（GUI 启动不再请求管理员权限）",
-                AutoSize = true,
-                Margin = new Padding(0, 0, 0, 4)
-            };
-
-            var lblRestart = new Label
-            {
-                Text = "※ 修改后需要重启程序才能完全生效。",
-                AutoSize = true,
-                ForeColor = Color.DimGray,
-                Margin = new Padding(0, 0, 0, 0)
-            };
-
             content.Controls.Add(lblExe);
             content.Controls.Add(exePanel);
             content.Controls.Add(lblCfg);
@@ -290,8 +270,6 @@ namespace BattleNetSwitcher.Forms
             content.Controls.Add(lblSnapRoot);
             content.Controls.Add(snapRootPanel);
             content.Controls.Add(lblSnapHint);
-            content.Controls.Add(_chkDisablePullout);
-            content.Controls.Add(lblRestart);
 
             // ---------- 按钮区 ----------
             var btnPanel = new FlowLayoutPanel
@@ -339,7 +317,6 @@ namespace BattleNetSwitcher.Forms
 
             _txtExe.Text = s.BattleNetExePath ?? "";
             _txtConfig.Text = s.BattleNetConfigPath ?? "";
-            _chkDisablePullout.Checked = s.DisablePullout;
             _chkUseSnapshot.Checked = s.UseSnapshotOnSwitch;
             _chkCloseBeforeSave.Checked = s.CloseBattleNetBeforeSave;
             _txtSnapshotRoot.Text = s.SnapshotRootPath ?? "";
@@ -386,11 +363,8 @@ namespace BattleNetSwitcher.Forms
                 }
             }
 
-            bool oldDisable = AppSettings.Current.DisablePullout;
-
             AppSettings.Current.BattleNetExePath = string.IsNullOrEmpty(exe) ? null : exe;
             AppSettings.Current.BattleNetConfigPath = string.IsNullOrEmpty(cfg) ? null : cfg;
-            AppSettings.Current.DisablePullout = _chkDisablePullout.Checked;
             AppSettings.Current.UseSnapshotOnSwitch = _chkUseSnapshot.Checked;
             AppSettings.Current.CloseBattleNetBeforeSave = _chkCloseBeforeSave.Checked;
             AppSettings.Current.SnapshotRootPath =
@@ -400,9 +374,6 @@ namespace BattleNetSwitcher.Forms
             AppSettings.Reload();
 
             _lblStatus.Text = "已保存 ✓";
-
-            bool needRestart = oldDisable != _chkDisablePullout.Checked;
-            Saved?.Invoke(this, needRestart);
         }
     }
 }

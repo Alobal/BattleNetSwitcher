@@ -13,10 +13,10 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
 
     <Company>BattleNetSwitcher</Company>
-    <Product>战网账号切换 &amp; 一键拔线</Product>
-    <Description>Battle.net 账号切换 + 应用断网 / 静音 / 一键拔线工具</Description>
+    <Product>战网账号切换</Product>
+    <Description>Battle.net 账号与区服切换工具</Description>
 
-    <RepositoryUrl>https://github.com/DefeatMan/BattleNetSwitcher</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Alobal/BattleNetSwitcher</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
 
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>

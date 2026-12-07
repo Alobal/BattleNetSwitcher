@@ -18,10 +18,6 @@ namespace BattleNetSwitcher.Core
         [JsonPropertyName("battleNetConfigPath")]
         public string? BattleNetConfigPath { get; set; }
 
-        /// <summary>禁用“一键拔线”功能（GUI 启动不再请求 UAC）。</summary>
-        [JsonPropertyName("disablePullout")]
-        public bool DisablePullout { get; set; }
-
         // ------------------------------------------------------------
         //  本地状态快照
         // ------------------------------------------------------------
@@ -40,7 +36,7 @@ namespace BattleNetSwitcher.Core
 
     /// <summary>
     /// 全局配置：%APPDATA%\BattleNetSwitcher\config.json
-    /// 用于覆盖默认的战网路径、禁用拔线功能、快照开关等。
+    /// 用于覆盖默认的战网路径、快照开关等。
     /// </summary>
     internal static class AppSettings
     {
